@@ -94,7 +94,7 @@ Turn it on and pick its level with the Performance overlay in Steam's Quick Acce
 
 ## Known Issues
 
-See [known issues](KNOWN-ISSUES.md) for laggy UI, mouse and input problems, desktop mode differences, and their workarounds.
+See [known issues](KNOWN-ISSUES.md) for problems the image can't fix yet and their workarounds.
 
 ## Existing Steam Data
 
