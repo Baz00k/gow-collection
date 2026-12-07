@@ -1,11 +1,8 @@
 name: PR Images Cleanup
 
 # Deletes the pr-<n> image versions pr-images.yml published once the PR closes.
-# pr-images.yml only publishes PRs from branches in this repo, and their
-# pull_request runs get the packages:write token requested below, so this needs
-# no pull_request_target (blocked by GitHub's default policy on public repos).
-# Fork PRs have nothing to clean up and get a read-only token, so they skip.
-# No PR code is checked out or run; only the PR number is used.
+# Only same-repo PRs are published, and their pull_request token can write
+# packages; forks are skipped. No PR code is checked out or run.
 
 on:
     pull_request:
