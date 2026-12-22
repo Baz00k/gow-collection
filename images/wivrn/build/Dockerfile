@@ -4,11 +4,6 @@ ARG BASE_APP_IMAGE
 # hadolint ignore=DL3006
 FROM ${BASE_APP_IMAGE}
 
-ARG RPMFUSION_FREE_URL
-ARG RPMFUSION_FREE_SHA256
-ARG RPMFUSION_NONFREE_URL
-ARG RPMFUSION_NONFREE_SHA256
-
 # -----------------------------------------------------------------------------
 # RPM Fusion and runtime packages
 # -----------------------------------------------------------------------------
@@ -18,15 +13,26 @@ ARG RPMFUSION_NONFREE_SHA256
 RUN --mount=type=cache,id=dnf,target=/var/cache/libdnf5,sharing=locked <<'_INSTALL_PACKAGES' bash
 set -eux
 
-curl -fsSL -o /tmp/rpmfusion-free-release.rpm "${RPMFUSION_FREE_URL}"
-curl -fsSL -o /tmp/rpmfusion-nonfree-release.rpm "${RPMFUSION_NONFREE_URL}"
-echo "${RPMFUSION_FREE_SHA256}  /tmp/rpmfusion-free-release.rpm" | sha256sum -c -
-echo "${RPMFUSION_NONFREE_SHA256}  /tmp/rpmfusion-nonfree-release.rpm" | sha256sum -c -
+# Republished in place, so verified by signature instead of a pinned checksum.
+# Without _pkgverify_level, rpmkeys accepts unsigned files.
+dnf install -y --setopt=keepcache=True distribution-gpg-keys
+fedora=$(rpm -E %fedora)
+for repo in free nonfree; do
+    release_rpm="/tmp/rpmfusion-${repo}-release.rpm"
+    keyring="/tmp/rpmfusion-${repo}-keyring"
+    curl -fsSL --retry 5 --retry-all-errors -o "${release_rpm}" \
+        "https://download1.rpmfusion.org/${repo}/fedora/rpmfusion-${repo}-release-${fedora}.noarch.rpm"
+    mkdir "${keyring}"
+    rpmkeys --dbpath "${keyring}" --import \
+        "/usr/share/distribution-gpg-keys/rpmfusion/RPM-GPG-KEY-rpmfusion-${repo}-fedora-${fedora}"
+    rpmkeys --dbpath "${keyring}" --define '_pkgverify_level all' --checksig "${release_rpm}"
+done
 dnf install -y --setopt=keepcache=True \
     /tmp/rpmfusion-free-release.rpm \
     /tmp/rpmfusion-nonfree-release.rpm
 dnf config-manager setopt fedora-cisco-openh264.enabled=1
-rm -f /tmp/rpmfusion-free-release.rpm /tmp/rpmfusion-nonfree-release.rpm
+dnf remove -y distribution-gpg-keys
+rm -rf /tmp/rpmfusion-*
 
 packages=(
     # Gaming overlays/performance helpers
