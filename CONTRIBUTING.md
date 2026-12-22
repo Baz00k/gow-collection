@@ -19,7 +19,7 @@ APP_VERSION=1.2.3
 APP_SHA256=<sha256-of-artifact>
 ```
 
-Pin a checksum only for a URL whose content never changes, such as a versioned release or a commit. A file that upstream republishes in place breaks the build as soon as it changes, so verify its signature against a trusted key instead; `images/wivrn/build/Dockerfile` does this for the RPM Fusion release packages.
+Pin checksums only for URLs whose content never changes. If upstream republishes a file in place, verify its signature instead, as `images/wivrn/build/Dockerfile` does for RPM Fusion.
 
 ## Update scripts
 

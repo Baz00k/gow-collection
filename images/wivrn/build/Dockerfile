@@ -13,9 +13,8 @@ FROM ${BASE_APP_IMAGE}
 RUN --mount=type=cache,id=dnf,target=/var/cache/libdnf5,sharing=locked <<'_INSTALL_PACKAGES' bash
 set -eux
 
-# The release RPMs are republished in place, so a pinned checksum goes stale.
-# Verify their signatures instead, with the keys Fedora ships. The separate
-# keyring and _pkgverify_level reject other signers and unsigned files.
+# Republished in place, so verified by signature instead of a pinned checksum.
+# Without _pkgverify_level, rpmkeys accepts unsigned files.
 dnf install -y --setopt=keepcache=True distribution-gpg-keys
 fedora=$(rpm -E %fedora)
 for repo in free nonfree; do
