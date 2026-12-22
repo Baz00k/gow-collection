@@ -11,13 +11,15 @@ Everything for an image lives in `images/<name>/`. CI discovers images by `image
 
 ## pins.env
 
-Every key becomes a Docker build-arg. `BASE_APP_IMAGE` pins the base by digest; each downloaded artifact gets a `*_SHA256` that the Dockerfile checks with `sha256sum -c`.
+Every key becomes a Docker build-arg. `BASE_APP_IMAGE` pins the base by digest; each versioned artifact gets a `*_SHA256` that the Dockerfile checks with `sha256sum -c`.
 
 ```bash
 BASE_APP_IMAGE=ghcr.io/<owner>/gow-collection/base:edge@sha256:<digest>
 APP_VERSION=1.2.3
 APP_SHA256=<sha256-of-artifact>
 ```
+
+Pin a checksum only for a URL whose content never changes, such as a versioned release or a commit. A file that upstream republishes in place breaks the build as soon as it changes, so verify its signature against a trusted key instead; `images/wivrn/build/Dockerfile` does this for the RPM Fusion release packages.
 
 ## Update scripts
 
