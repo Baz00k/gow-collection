@@ -8,8 +8,6 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PINS_FILE="${PINS_FILE:-${SCRIPT_DIR}/../build/pins.env}"
 GITHUB_OUTPUT="${GITHUB_OUTPUT:-/dev/null}"
 
-source "${SCRIPT_DIR}/../../../.github/scripts/lib/github-api.sh"
-
 DROP_APP_REPO="${DROP_APP_REPO:-Drop-OSS/drop}"
 
 abort() { echo "ERROR: $1" >&2; exit 1; }
@@ -29,7 +27,7 @@ fetch_latest_drop_tag() {
     # GitHub's "latest" endpoint skips releases flagged as pre-release, which is
     # intentional here: we follow what upstream marks shippable (v0.4.0-rc-6 is
     # published without the pre-release flag, the rc-1..rc-5 builds were not).
-    github_api "repos/${DROP_APP_REPO}/releases/latest" | jq -r '.tag_name // empty'
+    gh api "repos/${DROP_APP_REPO}/releases/latest" --jq '.tag_name // empty'
 }
 
 # Main

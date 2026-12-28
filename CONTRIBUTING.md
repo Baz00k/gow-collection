@@ -28,7 +28,7 @@ Pin checksums only for URLs whose content never changes. If upstream republishes
 - `check.sh`: writes `update_available=true|false` to `$GITHUB_OUTPUT`.
 - `apply.sh`: appends one `KEY=VALUE` line to `$PIN_UPDATES` per changed pin, and never edits `pins.env` itself. If it fails, nothing is written.
 
-Call the GitHub API through `github_api` from `.github/scripts/lib/github-api.sh`, which authenticates with `GITHUB_TOKEN` when it is set.
+Call the GitHub API with `gh api`, not anonymous `curl`, which gets rate limited on hosted runners.
 
 Update only your image's pins; `BASE_APP_IMAGE` is bumped repo-wide by `.github/scripts/propagate-base-digest.sh`.
 

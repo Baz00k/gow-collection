@@ -53,7 +53,7 @@ jobs:
       - name: Check and apply dependency updates
         if: env.LANE == 'deps'
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           source .github/scripts/lib/pins.sh

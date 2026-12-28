@@ -8,8 +8,6 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PINS_FILE="${PINS_FILE:-${SCRIPT_DIR}/../build/pins.env}"
 PIN_UPDATES="${PIN_UPDATES:-/dev/stdout}"
 
-source "${SCRIPT_DIR}/../../../.github/scripts/lib/github-api.sh"
-
 PRISM_REPO="${PRISM_REPO:-Diegiwg/PrismLauncher-Cracked}"
 
 abort() { echo "ERROR: $1" >&2; exit 1; }
@@ -26,7 +24,7 @@ get_current_prism_version() {
 }
 
 fetch_latest_prism_version() {
-    github_api "repos/${PRISM_REPO}/releases/latest" | jq -r '.tag_name // empty' | sed 's/^v//'
+    gh api "repos/${PRISM_REPO}/releases/latest" --jq '.tag_name // empty' | sed 's/^v//'
 }
 
 fetch_appimage_sha256() {
