@@ -26,7 +26,7 @@ get_decky_repo() {
 fetch_latest_decky_version() {
     local repo
     repo=$(get_decky_repo)
-    curl -fsSL "https://api.github.com/repos/${repo}/releases/latest" | jq -r '.tag_name // empty' | sed 's/^v//'
+    gh api "repos/${repo}/releases/latest" --jq '.tag_name // empty' | sed 's/^v//'
 }
 
 fetch_file_sha256() {

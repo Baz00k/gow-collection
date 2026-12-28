@@ -28,6 +28,8 @@ Pin checksums only for URLs whose content never changes. If upstream republishes
 - `check.sh`: writes `update_available=true|false` to `$GITHUB_OUTPUT`.
 - `apply.sh`: appends one `KEY=VALUE` line to `$PIN_UPDATES` per changed pin, and never edits `pins.env` itself. If it fails, nothing is written.
 
+Call the GitHub API with `gh api`, not anonymous `curl`, which gets rate limited on hosted runners.
+
 Update only your image's pins; `BASE_APP_IMAGE` is bumped repo-wide by `.github/scripts/propagate-base-digest.sh`.
 
 Update scripts handle upstream data and their results auto-merge, so `update.yml` writes the reported values literally, only to keys that already exist, and `.github/scripts/validate-pin-changes.sh` then rejects anything other than changed values of `*_VERSION`/`*_TAG`, `*_SHA256`, `*_DIGEST`, and `*_URL` keys. A URL must keep its host, and on github.com its owner/repo. Adding keys, changing a source repo, or moving a download elsewhere is a reviewed change. The PR body is built from the validated changes, not from script output.

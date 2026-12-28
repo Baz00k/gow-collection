@@ -26,12 +26,12 @@ get_current_drop_tag() {
 }
 
 fetch_latest_drop_tag() {
-    curl -fsSL "https://api.github.com/repos/${DROP_APP_REPO}/releases/latest" | jq -r '.tag_name // empty'
+    gh api "repos/${DROP_APP_REPO}/releases/latest" --jq '.tag_name // empty'
 }
 
 fetch_release_json() {
     local repo="$1" tag="$2"
-    curl -fsSL "https://api.github.com/repos/${repo}/releases/tags/${tag}"
+    gh api "repos/${repo}/releases/tags/${tag}"
 }
 
 asset_name() {

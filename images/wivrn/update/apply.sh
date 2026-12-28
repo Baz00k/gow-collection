@@ -32,13 +32,13 @@ get_wivrn_repo() {
 fetch_latest_wivrn_version() {
     local repo
     repo=$(get_wivrn_repo)
-    curl -fsSL "https://api.github.com/repos/${repo}/releases/latest" | jq -r '.tag_name // empty' | sed 's/^v//'
+    gh api "repos/${repo}/releases/latest" --jq '.tag_name // empty' | sed 's/^v//'
 }
 
 fetch_latest_xrizer_version() {
     local repo
     repo=$(get_xrizer_repo)
-    curl -fsSL "https://api.github.com/repos/${repo}/releases/latest" | jq -r '.tag_name // empty' | sed 's/^v//'
+    gh api "repos/${repo}/releases/latest" --jq '.tag_name // empty' | sed 's/^v//'
 }
 
 fetch_file_sha256() {

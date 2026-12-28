@@ -27,7 +27,7 @@ fetch_latest_drop_tag() {
     # GitHub's "latest" endpoint skips releases flagged as pre-release, which is
     # intentional here: we follow what upstream marks shippable (v0.4.0-rc-6 is
     # published without the pre-release flag, the rc-1..rc-5 builds were not).
-    curl -fsSL "https://api.github.com/repos/${DROP_APP_REPO}/releases/latest" | jq -r '.tag_name // empty'
+    gh api "repos/${DROP_APP_REPO}/releases/latest" --jq '.tag_name // empty'
 }
 
 # Main
