@@ -8,6 +8,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PINS_FILE="${PINS_FILE:-${SCRIPT_DIR}/../build/pins.env}"
 GITHUB_OUTPUT="${GITHUB_OUTPUT:-/dev/null}"
 
+source "${SCRIPT_DIR}/../../../.github/scripts/lib/github-api.sh"
+
 abort() { echo "ERROR: $1" >&2; exit 1; }
 
 get_pin() {
@@ -23,7 +25,7 @@ get_decky_repo() {
 fetch_latest_decky_version() {
     local repo
     repo=$(get_decky_repo)
-    curl -fsSL "https://api.github.com/repos/${repo}/releases/latest" | jq -r '.tag_name // empty' | sed 's/^v//'
+    github_api "repos/${repo}/releases/latest" | jq -r '.tag_name // empty' | sed 's/^v//'
 }
 
 [[ ! -f "$PINS_FILE" ]] && abort "pins.env not found at $PINS_FILE"

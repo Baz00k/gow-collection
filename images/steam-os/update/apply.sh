@@ -8,6 +8,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PINS_FILE="${PINS_FILE:-${SCRIPT_DIR}/../build/pins.env}"
 PIN_UPDATES="${PIN_UPDATES:-/dev/stdout}"
 
+source "${SCRIPT_DIR}/../../../.github/scripts/lib/github-api.sh"
+
 abort() { echo "ERROR: $1" >&2; exit 1; }
 
 # Report a new value; update.yml writes it to pins.env once this script succeeds.
@@ -26,7 +28,7 @@ get_decky_repo() {
 fetch_latest_decky_version() {
     local repo
     repo=$(get_decky_repo)
-    curl -fsSL "https://api.github.com/repos/${repo}/releases/latest" | jq -r '.tag_name // empty' | sed 's/^v//'
+    github_api "repos/${repo}/releases/latest" | jq -r '.tag_name // empty' | sed 's/^v//'
 }
 
 fetch_file_sha256() {

@@ -8,6 +8,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PINS_FILE="${PINS_FILE:-${SCRIPT_DIR}/../build/pins.env}"
 GITHUB_OUTPUT="${GITHUB_OUTPUT:-/dev/null}"
 
+source "${SCRIPT_DIR}/../../../.github/scripts/lib/github-api.sh"
+
 PRISM_REPO="${PRISM_REPO:-Diegiwg/PrismLauncher-Cracked}"
 
 abort() { echo "ERROR: $1" >&2; exit 1; }
@@ -21,7 +23,7 @@ get_current_prism_version() {
 }
 
 fetch_latest_prism_version() {
-    curl -fsSL "https://api.github.com/repos/${PRISM_REPO}/releases/latest" | jq -r '.tag_name // empty' | sed 's/^v//'
+    github_api "repos/${PRISM_REPO}/releases/latest" | jq -r '.tag_name // empty' | sed 's/^v//'
 }
 
 [[ ! -f "$PINS_FILE" ]] && abort "pins.env not found at $PINS_FILE"

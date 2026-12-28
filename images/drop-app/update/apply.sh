@@ -8,6 +8,8 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PINS_FILE="${PINS_FILE:-${SCRIPT_DIR}/../build/pins.env}"
 PIN_UPDATES="${PIN_UPDATES:-/dev/stdout}"
 
+source "${SCRIPT_DIR}/../../../.github/scripts/lib/github-api.sh"
+
 DROP_APP_REPO="${DROP_APP_REPO:-Drop-OSS/drop}"
 
 abort() { echo "ERROR: $1" >&2; exit 1; }
@@ -26,12 +28,12 @@ get_current_drop_tag() {
 }
 
 fetch_latest_drop_tag() {
-    curl -fsSL "https://api.github.com/repos/${DROP_APP_REPO}/releases/latest" | jq -r '.tag_name // empty'
+    github_api "repos/${DROP_APP_REPO}/releases/latest" | jq -r '.tag_name // empty'
 }
 
 fetch_release_json() {
     local repo="$1" tag="$2"
-    curl -fsSL "https://api.github.com/repos/${repo}/releases/tags/${tag}"
+    github_api "repos/${repo}/releases/tags/${tag}"
 }
 
 asset_name() {
