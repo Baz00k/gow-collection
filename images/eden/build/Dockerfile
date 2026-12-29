@@ -14,7 +14,8 @@ ARG EDEN_APPIMAGE_URL
 ARG EDEN_APPIMAGE_SHA256
 
 RUN set -eux; \
-    curl -fsSL "${EDEN_APPIMAGE_URL}" -o /tmp/Eden.AppImage; \
+    curl -fsSL --retry 5 --retry-all-errors --retry-delay 2 --retry-max-time 60 \
+        "${EDEN_APPIMAGE_URL}" -o /tmp/Eden.AppImage; \
     echo "${EDEN_APPIMAGE_SHA256}  /tmp/Eden.AppImage" | sha256sum -c -; \
     chmod +x /tmp/Eden.AppImage; \
     cd /opt; \
